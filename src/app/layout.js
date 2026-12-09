@@ -10,6 +10,12 @@ const inter = Inter({ subsets: ['latin'], weight: ['400','600','700','800'] })
 // de Quasor (giamamg.com), así que los envíos de dev/preview se descartan solos.
 const QUASOR_KEY = 'qsr_aiq95yijfaf1gwbv6npepqy2'
 
+// Etiqueta de Google del contenedor que armó Google Ads (2026-12-09). Adentro tiene
+// solo el tag de Google Ads AW-18621106456 (sin GA4, que ya carga aparte), así que no
+// duplica visitas. Va en el <head> tal cual la da Google y solo en producción.
+const GTM_ID = 'GTM-KQPG6XND'
+const IS_PROD = process.env.VERCEL_ENV === 'production'
+
 export const viewport = {
   themeColor: '#1B365D',
 }
@@ -160,6 +166,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <head>
+        {IS_PROD && (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+            <script
+              dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());` }}
+            />
+          </>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
