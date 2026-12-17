@@ -10,6 +10,7 @@ export const CONTACT = {
   phoneLink: 'tel:08109999878',
   posventa: '223 438-7654',
   posventaLink: 'tel:2234387654',
+  posventaWa: 'https://wa.me/5492234387654?text=Hola,%20necesito%20un%20turno%20de%20service%20para%20mi%20MG',
 }
 
 export const WHATSAPP_LINKS = {

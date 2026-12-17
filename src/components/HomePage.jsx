@@ -217,12 +217,13 @@ export default function HomePage() {
           <div className="pv-card reveal">
             <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
             <h4>Garantía Extendida</h4>
-            <p>Hasta 6 años / 120.000 km en el vehículo y hasta 7 años / 140.000 km en batería híbrida. Líder en el segmento.</p>
+            <p>Hasta 6 años / 120.000 km en el vehículo y hasta 7 años / 150.000 km en batería híbrida. Líder en el segmento.</p>
           </div>
         </div>
         <div className="postventa-cta reveal">
           <p>Turnos de service, repuestos y garantía</p>
           <a href={CONTACT.posventaLink} className="btn-primary">Llamar a postventa: {CONTACT.posventa}</a>
+          <a href={CONTACT.posventaWa} target="_blank" rel="noopener noreferrer" className="btn-outline-dark">Escribir por WhatsApp</a>
         </div>
       </section>
 
