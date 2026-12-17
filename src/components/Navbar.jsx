@@ -49,7 +49,7 @@ export default function Navbar() {
                 </a>
                 <a href="/modelos/hs" role="menuitem">
                   <Image src="/img/hs-icon.webp" alt="" width={80} height={45} />
-                  Nueva MG HS <span className="nav-soon">Pronto</span>
+                  Nueva MG HS <span className="nav-soon">Test drive</span>
                 </a>
               </div>
             </div>
@@ -84,7 +84,7 @@ export default function Navbar() {
         <a href="/modelos/zs" className="mobile-sub" onClick={closeMenu} style={{paddingLeft:20,fontSize:14,fontWeight:400,opacity:0.7}}>— MG ZS Hybrid+</a>
         <a href="/modelos/mg3?motor=nafta" className="mobile-sub" onClick={closeMenu} style={{paddingLeft:20,fontSize:14,fontWeight:400,opacity:0.7}}>— MG3 Nafta</a>
         <a href="/modelos/zs?motor=nafta" className="mobile-sub" onClick={closeMenu} style={{paddingLeft:20,fontSize:14,fontWeight:400,opacity:0.7}}>— MG ZS Nafta</a>
-        <a href="/modelos/hs" className="mobile-sub" onClick={closeMenu} style={{paddingLeft:20,fontSize:14,fontWeight:400,opacity:0.7}}>— Nueva MG HS (próximamente)</a>
+        <a href="/modelos/hs" className="mobile-sub" onClick={closeMenu} style={{paddingLeft:20,fontSize:14,fontWeight:400,opacity:0.7}}>— Nueva MG HS (test drive disponible)</a>
         <a href="/#concesionario" onClick={closeMenu}>Concesionario</a>
         <a href="/#sobre-mg" onClick={closeMenu}>Sobre MG</a>
         <a href="/#test-drive" onClick={closeMenu}>Test Drive</a>

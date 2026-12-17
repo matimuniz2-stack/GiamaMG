@@ -58,6 +58,13 @@ const jsonLd = {
   image: 'https://giamamg.com/og-image.jpg',
   telephone: CONTACT.phone,
   email: CONTACT.email,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    name: 'Postventa',
+    telephone: '+54 223 438-7654',
+    availableLanguage: 'es',
+  },
   address: [
     {
       '@type': 'PostalAddress',
@@ -69,8 +76,8 @@ const jsonLd = {
     },
     {
       '@type': 'PostalAddress',
-      name: 'BENDU',
-      streetAddress: 'Av. de los Trabajadores 150',
+      name: 'Senderos',
+      streetAddress: 'Av. Jorge Newbery 4650',
       addressLocality: 'Mar del Plata',
       addressRegion: 'Buenos Aires',
       postalCode: '7600',
@@ -93,7 +100,7 @@ const jsonLd = {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: 'Saturday',
       opens: '09:00',
-      closes: '13:00',
+      closes: '17:00',
     },
   ],
   brand: {
@@ -132,7 +139,7 @@ const faqJsonLd = {
       name: '¿Dónde se encuentra el concesionario GIAMA?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'GIAMA tiene dos locales en Mar del Plata: Gascón 3265 y Av. de los Trabajadores 150 (BENDU). Horario: lunes a viernes de 9 a 18 hs, sábados de 9 a 13 hs.',
+        text: 'GIAMA tiene dos locales en Mar del Plata: Gascón 3265 y Av. Jorge Newbery 4650 (Senderos). Horario: lunes a viernes de 9 a 18 hs, sábados de 9 a 17 hs.',
       },
     },
     {
@@ -156,7 +163,7 @@ const faqJsonLd = {
       name: '¿MG tiene servicio de postventa en Argentina?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sí. GIAMA cuenta con servicio técnico oficial MG con técnicos certificados, repuestos originales y mantenimiento según estándares de fábrica.',
+        text: `Sí. GIAMA cuenta con servicio técnico oficial MG con técnicos certificados, repuestos originales y mantenimiento según estándares de fábrica. Teléfono de postventa: ${CONTACT.posventa}.`,
       },
     },
   ],

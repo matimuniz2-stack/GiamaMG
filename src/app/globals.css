@@ -217,7 +217,7 @@ input, select, textarea { font-family: var(--font); }
 }
 .powertrain-option.active { background: var(--red); color: #fff; }
 
-/* ============ PRÓXIMAMENTE (HS) ============ */
+/* ============ LANZAMIENTO (HS): etiquetas rojas ============ */
 .hero-badge--soon { background: #C1121F; border-color: #C1121F; color: #fff; }
 .soon-badge {
   display: inline-block; padding: 6px 14px; border-radius: 4px; margin-bottom: 14px;
@@ -377,6 +377,8 @@ input, select, textarea { font-family: var(--font); }
   padding: 40px 30px; border-radius: 12px; background: var(--grey-light);
   text-align: center; transition: transform 0.3s;
 }
+.postventa-cta { text-align: center; margin-top: 36px; }
+.postventa-cta p { font-size: 15px; color: #555; margin-bottom: 14px; }
 .pv-card:hover { transform: translateY(-4px); }
 .pv-card svg { width: 48px; height: 48px; fill: var(--red); margin-bottom: 20px; }
 .pv-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }

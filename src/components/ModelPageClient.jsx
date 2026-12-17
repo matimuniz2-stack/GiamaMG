@@ -10,7 +10,8 @@ import { CONTACT, WHATSAPP_LINKS } from '@/data/constants'
 
 export default function ModelPageClient({ model }) {
   const data = MODELS[model]
-  const comingSoon = data.status === 'coming-soon'
+  // Modelo recién llegado: todavía sin precio publicado, el foco es el test drive (hoy, la HS).
+  const testDrive = data.status === 'test-drive'
   const [motor, setMotor] = useState('hybrid')
   // La versión a nafta pisa solo los campos que cambian (nombre, specs, versiones, WhatsApp...).
   const view = motor === 'nafta' && data.nafta ? { ...data, ...data.nafta } : data
@@ -91,7 +92,7 @@ export default function ModelPageClient({ model }) {
       <div className="modal-hero" style={data.heroStyle}>
         <div className="modal-bg" style={{ background: data.bgGradient }} />
         <div className="modal-info">
-          {comingSoon && <span className="soon-badge">Próximamente</span>}
+          {testDrive && <span className="soon-badge">Test drive disponible</span>}
           <h1>{view.name}</h1>
           <p>{view.subtitle}</p>
         </div>
@@ -230,27 +231,27 @@ export default function ModelPageClient({ model }) {
           </div>
         )}
 
-        {comingSoon
-          ? <p className="price-note">Imágenes de carácter ilustrativo. Versiones, equipamiento y precios a confirmar en el lanzamiento.</p>
+        {testDrive
+          ? <p className="price-note">Imágenes de carácter ilustrativo. Datos de la versión Hybrid+ Luxury. Consumo de referencia del fabricante: puede variar según el manejo y las condiciones de uso. Consultá precio y disponibilidad en el concesionario.</p>
           : <p className="price-note">* Precios en USD. Sujetos a modificación sin previo aviso. Consultar condiciones vigentes en el concesionario.</p>}
 
         {/* Cotización form */}
         <div id="cotizar" style={{ marginTop: 48, paddingTop: 32, borderTop: '2px solid #eee' }}>
-          <h2>{comingSoon ? 'Reservá la tuya' : 'Solicitar Cotización'}</h2>
+          <h2>{testDrive ? 'Agendá tu test drive' : 'Solicitar Cotización'}</h2>
           <p className="form-desc" style={{ marginBottom: 24 }}>
-            {comingSoon
-              ? `Dejanos tus datos y te avisamos primero cuando llegue la ${data.name}.`
+            {testDrive
+              ? `La ${data.name} ya está en GIAMA. Dejanos tus datos y te confirmamos el turno para manejarla.`
               : `Completá el formulario y te enviaremos la mejor propuesta para tu ${view.name}.`}
           </p>
-          <LeadForm tipo="cotizacion" modeloInicial={view.leadModel} />
+          <LeadForm tipo={testDrive ? 'test-drive' : 'cotizacion'} modeloInicial={view.leadModel} />
         </div>
 
         <div className="modal-ctas" style={{ marginTop: 32 }}>
           <a href={`https://wa.me/${CONTACT.whatsapp}?text=${view.cotizarText}`} target="_blank" rel="noopener noreferrer" className="btn-primary">
             {data.cotizarLabel}
           </a>
-          <Link href="/#test-drive" className="btn-outline-white" style={{ borderColor: 'var(--black)', color: 'var(--black)' }}>
-            Agendar Test Drive
+          <Link href={testDrive ? '/#contacto' : '/#test-drive'} className="btn-outline-white" style={{ borderColor: 'var(--black)', color: 'var(--black)' }}>
+            {testDrive ? 'Pedir cotización' : 'Agendar Test Drive'}
           </Link>
         </div>
       </div>

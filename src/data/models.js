@@ -166,22 +166,30 @@ export const MODELS = {
     priceFrom: 'USD 27.500',
   },
   hs: {
-    // Lanzamiento en Giama. Sin precio ni ficha hasta que Giama los pase; fotos oficiales de MG Motor (mgmotor.es).
-    status: 'coming-soon',
+    // 2026-12-17 (pedido de Giama): ya está en el salón y se puede probar. Datos del folleto de Giama de diciembre
+    // («según la ficha técnica de MG HS Hybrid+ Luxury, EXIMAR»). Sin precio hasta que Giama lo pase.
+    // Fotos oficiales de MG Motor (mgmotor.es).
+    status: 'test-drive',
     name: 'Nueva MG HS',
     slug: 'hs',
-    subtitle: 'SUV familiar | Próximamente en GIAMA',
-    description: 'Se viene la nueva MG HS, el SUV familiar de MG. Reservá la tuya en GIAMA, concesionario oficial MG en Mar del Plata.',
+    subtitle: 'SUV familiar | Hybrid+ | 221 HP',
+    description: 'La nueva MG HS Hybrid+ ya está en Mar del Plata: SUV híbrido no enchufable de 221 HP, techo panorámico y MG Pilot. Agendá tu test drive en GIAMA, concesionario oficial MG.',
     heroStyle: { background: "url('/HS/Portada.webp') center/cover no-repeat" },
     bgGradient: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.3) 100%)',
     defaultImg: '/HS/Colores/MG-HS-negro.webp',
     hideCarOnHero: true,
-    colorDescription: 'La nueva MG HS es el SUV familiar de MG: diseño renovado, interior amplio y tecnología de última generación.\n\nYa podés reservarla en GIAMA. Escribinos y te avisamos primero cuando llegue, con versiones, precios y fecha de entrega.',
+    warranty: '6 años / 120.000 km + 7 años en la batería híbrida',
+    warrantySub: 'Garantía oficial MG',
+    colorDescription: 'La nueva MG HS Hybrid+ es el SUV familiar de MG: un híbrido no enchufable de 221 HP que hace de 0 a 100 km/h en 7,9 segundos y gasta 5,5 litros cada 100 km.\n\nTrae techo panorámico, cámara 360°, asientos calefaccionados y ventilados, baúl eléctrico manos libres y MG Pilot. Ya está en GIAMA: agendá tu test drive y vení a manejarla.',
     colors: [
       { color: '#1a1a1a', src: '/HS/Colores/MG-HS-negro.webp', name: 'Negro' },
       { color: '#C0C0C0', src: '/HS/Colores/MG-HS-plata.webp', name: 'Plata' },
     ],
-    specs: [],
+    specs: [
+      { tab: 'Motor', rows: [['Motor','1.5 turbo + motor eléctrico'],['Tipo','Híbrido no enchufable'],['Potencia combinada','221 HP'],['Transmisión','Automática'],['Consumo combinado','5,5 L/100 km'],['0-100 km/h','7,9 segundos']] },
+      { tab: 'Seguridad', rows: [['MG Pilot','Crucero adaptativo, frenado autónomo, punto ciego y carril'],['Airbags','6 airbags'],['Cámara 360°','Sí']] },
+      { tab: 'Confort', rows: [['Techo panorámico','Sí'],['Asientos','Calefaccionados y ventilados'],['Pantalla','12,3"'],['Android Auto y Apple CarPlay inalámbricos','Sí'],['Cargador inalámbrico','Sí'],['Baúl','Eléctrico manos libres, 441 litros'],['Llantas','19"']] },
+    ],
     exteriorGallery: [
       { src: '/HS/Exterior/frontal-45.webp', alt: 'MG HS frontal', wide: true },
       { src: '/HS/Exterior/frontal-alto.webp', alt: 'MG HS frontal izquierdo alto' },
@@ -196,7 +204,7 @@ export const MODELS = {
     ],
     hasFicha: false,
     leadModel: 'MG HS',
-    cotizarText: 'Hola,%20quiero%20reservar%20la%20nueva%20MG%20HS',
-    cotizarLabel: 'Reservá tu HS',
+    cotizarText: 'Hola,%20quiero%20agendar%20un%20test%20drive%20de%20la%20nueva%20MG%20HS',
+    cotizarLabel: 'Probá la HS',
   },
 }

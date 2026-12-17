@@ -4,12 +4,12 @@ import ModelPageClient from '@/components/ModelPageClient'
 const data = MODELS.hs
 
 export const metadata = {
-  title: `${data.name} | Próximamente — GIAMA Mar del Plata`,
+  title: `${data.name} Hybrid+ | Test drive en Mar del Plata — GIAMA`,
   description: data.description,
-  keywords: 'MG HS, nueva MG HS, MG HS Argentina, MG HS Mar del Plata, SUV familiar MG, concesionario MG',
+  keywords: 'MG HS, nueva MG HS, MG HS Hybrid+, test drive MG HS, MG HS Argentina, MG HS Mar del Plata, SUV familiar MG, concesionario MG',
   alternates: { canonical: '/modelos/hs' },
   openGraph: {
-    title: `Se viene la ${data.name} | GIAMA`,
+    title: `Llegó la ${data.name} Hybrid+: agendá tu test drive | GIAMA`,
     description: data.description,
     images: ['/HS/Portada.webp'],
     type: 'website',
@@ -17,13 +17,13 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Se viene la ${data.name} | GIAMA`,
+    title: `Llegó la ${data.name} Hybrid+: agendá tu test drive | GIAMA`,
     description: data.description,
     images: ['/HS/Portada.webp'],
   },
 }
 
-// Sin Offer: todavía no hay precio confirmado.
+// Sin Offer: Giama todavía no pasó el precio.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',

@@ -3,11 +3,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { WHATSAPP_LINKS } from '@/data/constants'
 
-// Un slide con `hs: true` muestra su propio texto (lanzamiento de la HS) en vez del general.
+// Un slide con `hs: true` muestra su propio texto (llegada de la HS, con test drive) en vez del general.
 const slides = [
-  { img: '/HS/Portada.webp', alt: 'Nueva MG HS — próximamente en GIAMA', hs: true, pos: '72% center' },
+  { img: '/HS/Portada.webp', alt: 'Nueva MG HS Hybrid+, disponible para test drive en GIAMA', hs: true, pos: '72% center' },
   { img: '/img/hero/KV-1.jpg', alt: 'MG3 Hybrid+ — vista frontal en Mar del Plata' },
   { img: '/ZS/Portada.webp', alt: 'MG ZS Hybrid+ — SUV híbrido' },
   { img: '/img/hero/KV-2.jpg', alt: 'MG3 Hybrid+ — vista nocturna' },
@@ -72,12 +71,12 @@ export default function HeroSlider() {
       ))}
       {slides[current].hs ? (
         <div className="hero-content" key="hs">
-          <div className="hero-badge hero-badge--soon">Próximamente</div>
-          <h1 className="hero-title">Se viene la<br />nueva MG HS.</h1>
-          <p className="hero-sub">El SUV familiar de MG llega a GIAMA. Reservá la tuya y enterate primero de versiones, precios y fecha de entrega.</p>
+          <div className="hero-badge hero-badge--soon">Test drive disponible</div>
+          <h1 className="hero-title">Llegó la<br />nueva MG HS.</h1>
+          <p className="hero-sub">El SUV familiar de MG, híbrido no enchufable de 221 HP, ya está en Mar del Plata. Vení a manejarlo.</p>
           <div className="hero-ctas">
-            <Link href="/modelos/hs" className="btn-hero-white">Conocela</Link>
-            <a href={WHATSAPP_LINKS.hs} target="_blank" rel="noopener noreferrer" className="btn-outline-white">Reservá la tuya</a>
+            <Link href="/modelos/hs#cotizar" className="btn-hero-white">Agendar test drive</Link>
+            <Link href="/modelos/hs" className="btn-outline-white">Conocela</Link>
           </div>
         </div>
       ) : (

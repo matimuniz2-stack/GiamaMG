@@ -48,11 +48,11 @@ const FAQ_ITEMS = [
   },
   {
     q: '¿Dónde se encuentra el concesionario GIAMA?',
-    a: 'Estamos en Gascón 3265, Mar del Plata, Buenos Aires. Nuestro horario de atención es de lunes a viernes de 9 a 18 hs y sábados de 9 a 13 hs.',
+    a: 'Tenemos dos sucursales en Mar del Plata: Gascón 3265 y Senderos, en Av. Jorge Newbery 4650. Nuestro horario de atención es de lunes a viernes de 9 a 18 hs y sábados de 9 a 17 hs.',
   },
   {
     q: '¿Cómo puedo agendar un test drive?',
-    a: 'Podés agendar tu test drive completando el formulario en nuestra web, contactándonos por WhatsApp al +54 9 11 3134 7853 o acercándote directamente al concesionario.',
+    a: 'Podés agendar tu test drive completando el formulario en nuestra web, contactándonos por WhatsApp al 223 344-3011 o acercándote directamente al concesionario. La nueva MG HS ya está disponible para test drive.',
   },
   {
     q: '¿Qué formas de pago aceptan?',
@@ -60,7 +60,7 @@ const FAQ_ITEMS = [
   },
   {
     q: '¿MG tiene servicio de postventa en Argentina?',
-    a: 'Sí. GIAMA cuenta con servicio técnico oficial MG con técnicos certificados, equipamiento de última generación, repuestos originales y mantenimiento según estándares de fábrica.',
+    a: 'Sí. GIAMA cuenta con servicio técnico oficial MG con técnicos certificados, equipamiento de última generación, repuestos originales y mantenimiento según estándares de fábrica. Para turnos y consultas, llamá a postventa al 223 438-7654.',
   },
 ]
 
@@ -95,7 +95,7 @@ export default function HomePage() {
       <section className="section" id="modelos">
         <p className="section-tag reveal">Modelos</p>
         <h2 className="section-title reveal">Encontrá tu MG ideal</h2>
-        <p className="section-subtitle reveal">Híbridos y a nafta, con la garantía extendida líder en el segmento. Y se viene la nueva MG HS.</p>
+        <p className="section-subtitle reveal">Híbridos y a nafta, con la garantía extendida líder en el segmento. Y ya llegó la nueva MG HS: vení a probarla.</p>
 
         <div className="models-grid">
           <Link href="/modelos/mg3" className="model-card reveal">
@@ -119,12 +119,12 @@ export default function HomePage() {
           </Link>
 
           <Link href="/modelos/hs" className="model-card reveal">
-            <div className="card-tags"><span className="card-tag soon">Próximamente</span></div>
+            <div className="card-tags"><span className="card-tag hybrid">Hybrid+</span><span className="card-tag soon">Test drive disponible</span></div>
             <div className="card-img"><Image src="/img/hs-icon.webp" alt="Nueva MG HS" width={400} height={250} /></div>
             <h3>Nueva MG HS</h3>
-            <p className="card-specs">SUV familiar | Próximamente</p>
-            <div className="warranty-badge">Reservas abiertas</div>
-            <p className="card-price">Precio a confirmar <span>Lanzamiento</span></p>
+            <p className="card-specs">Hybrid+ 221 HP | 1.5 Turbo</p>
+            <div className="warranty-badge"><ShieldIcon style={{width:14,height:14,fill:'var(--red)'}} aria-hidden="true" /> 6 años de garantía</div>
+            <p className="card-price">Consultar precio <span>Hybrid+ Luxury</span></p>
             <span className="btn-ver-modelo">Ver modelo</span>
           </Link>
         </div>
@@ -141,11 +141,12 @@ export default function HomePage() {
         <p className="section-subtitle reveal">Más de 40 años de experiencia en el mercado automotor argentino. Venta, postventa y financiación en Mar del Plata.</p>
         <div className="concesionario-grid">
           <div className="conc-info reveal">
-            <div className="conc-detail"><MapIcon /><p><strong>Sucursal GIAMA</strong><br />Gascón 3265, Mar del Plata</p></div>
-            <div className="conc-detail"><MapIcon /><p><strong>Sucursal BENDU</strong><br />Av. de los Trabajadores 150, Mar del Plata</p></div>
+            <div className="conc-detail"><MapIcon /><p><strong>Sucursal Gascón</strong><br />Gascón 3265, Mar del Plata</p></div>
+            <div className="conc-detail"><MapIcon /><p><strong>Sucursal Senderos</strong><br />{CONTACT.addressSenderos}</p></div>
             <div className="conc-detail"><PhoneIcon /><p><strong>Teléfono</strong><br /><a href={CONTACT.phoneLink}>{CONTACT.phone}</a></p></div>
             <div className="conc-detail"><PhoneIcon /><p><strong>WhatsApp</strong><br /><a href={WHATSAPP_LINKS.general} target="_blank" rel="noopener noreferrer">{CONTACT.whatsappDisplay}</a></p></div>
-            <div className="conc-detail"><ClockIcon /><p><strong>Horarios</strong><br />Lunes a Viernes 9 a 18 hs<br />Sábados 9 a 13 hs</p></div>
+            <div className="conc-detail"><PhoneIcon /><p><strong>Postventa</strong><br /><a href={CONTACT.posventaLink}>{CONTACT.posventa}</a></p></div>
+            <div className="conc-detail"><ClockIcon /><p><strong>Horarios</strong><br />Lunes a Viernes 9 a 18 hs<br />Sábados 9 a 17 hs</p></div>
             <div className="conc-detail"><EmailIcon /><p><strong>Email</strong><br /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p></div>
             <a href={WHATSAPP_LINKS.general} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{marginTop:20}}>
               Contactar por WhatsApp
@@ -218,6 +219,10 @@ export default function HomePage() {
             <h4>Garantía Extendida</h4>
             <p>Hasta 6 años / 120.000 km en el vehículo y hasta 7 años / 140.000 km en batería híbrida. Líder en el segmento.</p>
           </div>
+        </div>
+        <div className="postventa-cta reveal">
+          <p>Turnos de service, repuestos y garantía</p>
+          <a href={CONTACT.posventaLink} className="btn-primary">Llamar a postventa: {CONTACT.posventa}</a>
         </div>
       </section>
 
@@ -295,8 +300,9 @@ export default function HomePage() {
           <div className="footer-col">
             <h4>Contacto</h4>
             <a href={`https://maps.google.com/?q=${CONTACT.mapsQuery}`} target="_blank" rel="noopener noreferrer">{CONTACT.addressShort}</a>
-            <a href={`https://maps.google.com/?q=Av+de+los+Trabajadores+150+Mar+del+Plata`} target="_blank" rel="noopener noreferrer">{CONTACT.addressBendu} (BENDU)</a>
+            <a href="https://maps.google.com/?q=Av+Jorge+Newbery+4650+Mar+del+Plata" target="_blank" rel="noopener noreferrer">{CONTACT.addressSenderos} (Senderos)</a>
             <a href={CONTACT.phoneLink}>{CONTACT.phone}</a>
+            <a href={CONTACT.posventaLink}>Postventa: {CONTACT.posventa}</a>
             <a href={WHATSAPP_LINKS.general} target="_blank" rel="noopener noreferrer">WhatsApp: {CONTACT.whatsappDisplay}</a>
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           </div>
